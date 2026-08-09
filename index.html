@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perla Güzellik Stüdyosu — Randevu</title>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=cormorant-garamond:400,500,600|jost:300,400,500">
+<style>
+:root{
+  --kabuk:#EFE7DC;      /* travertine / kabuk */
+  --kagit:#F7F2EA;      /* açık kağıt */
+  --espresso:#2C2320;   /* koyu kahve */
+  --kakao:#5C4A40;      /* orta kahve */
+  --altin:#A88B5C;      /* antik altın */
+  --altin-soluk:#C9B490;
+  --cizgi:rgba(44,35,32,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--kabuk);
+  color:var(--espresso);
+  font-family:'Jost',system-ui,sans-serif;
+  font-weight:300;
+  line-height:1.6;
+  padding-bottom:120px;
+  -webkit-font-smoothing:antialiased;
+}
+.sarmal{max-width:560px;margin:0 auto;padding:0 22px}
+
+/* ---------- başlık ---------- */
+header{padding:52px 0 38px;text-align:center}
+.eyebrow{
+  font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--altin);margin-bottom:18px;font-weight:400;
+}
+h1{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:500;font-size:clamp(34px,9vw,46px);
+  line-height:1.05;letter-spacing:.01em;
+}
+.alt-baslik{
+  margin-top:14px;font-size:14px;color:var(--kakao);
+  max-width:330px;margin-left:auto;margin-right:auto;
+}
+.ayrac{
+  width:100%;height:1px;background:var(--cizgi);
+  margin:34px 0;position:relative;
+}
+.ayrac::after{
+  content:"";position:absolute;left:50%;top:-2px;
+  width:5px;height:5px;background:var(--altin);
+  border-radius:50%;transform:translateX(-50%);
+}
+
+/* ---------- bölüm başlığı ---------- */
+.bolum-basi{
+  display:flex;align-items:baseline;gap:12px;margin-bottom:18px;
+}
+.bolum-no{
+  font-family:'Cormorant Garamond',serif;font-size:20px;
+  color:var(--altin);font-weight:500;
+}
+.bolum-ad{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--kakao);font-weight:400;
+}
+
+/* ---------- hizmet kartları ---------- */
+.hizmetler{display:flex;flex-direction:column;gap:0;margin-bottom:44px}
+.hizmet{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 4px;border-bottom:1px solid var(--cizgi);
+  cursor:pointer;transition:padding-left .22s ease,background .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.hizmet:first-child{border-top:1px solid var(--cizgi)}
+.hizmet:hover{padding-left:10px}
+.kutu{
+  flex:none;width:17px;height:17px;border:1px solid var(--altin);
+  border-radius:50%;position:relative;transition:background .22s ease;
+}
+.kutu::after{
+  content:"";position:absolute;inset:4px;border-radius:50%;
+  background:var(--altin);opacity:0;transform:scale(.4);
+  transition:opacity .22s ease,transform .22s ease;
+}
+.hizmet.secili .kutu::after{opacity:1;transform:scale(1)}
+.hizmet.secili{background:rgba(168,139,92,.07);padding-left:10px}
+.hizmet-ad{flex:1;font-size:15px}
+.hizmet-sure{font-size:11px;color:var(--kakao);opacity:.7;display:block;margin-top:1px}
+.hizmet-fiyat{
+  font-family:'Cormorant Garamond',serif;font-size:18px;
+  color:var(--kakao);white-space:nowrap;
+}
+
+/* ---------- zaman tercihi ---------- */
+.zaman-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.zaman{
+  padding:15px 6px;text-align:center;border:1px solid var(--cizgi);
+  background:transparent;cursor:pointer;font-family:'Jost',sans-serif;
+  font-size:13px;font-weight:300;color:var(--espresso);
+  transition:all .22s ease;-webkit-tap-highlight-color:transparent;
+}
+.zaman span{display:block;font-size:10px;color:var(--kakao);opacity:.65;margin-top:3px}
+.zaman.secili{background:var(--espresso);color:var(--kagit);border-color:var(--espresso)}
+.zaman.secili span{color:var(--altin-soluk);opacity:1}
+
+/* ---------- form ---------- */
+.alan{margin-bottom:16px}
+label{
+  display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--kakao);margin-bottom:7px;
+}
+input,textarea{
+  width:100%;padding:13px 0;background:transparent;border:none;
+  border-bottom:1px solid var(--cizgi);font-family:'Jost',sans-serif;
+  font-size:16px;font-weight:300;color:var(--espresso);
+  transition:border-color .22s ease;
+}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--altin)}
+input::placeholder,textarea::placeholder{color:var(--kakao);opacity:.42}
+textarea{resize:none;min-height:44px}
+
+/* ---------- sabit alt bar ---------- */
+.bar{
+  position:fixed;bottom:0;left:0;right:0;background:var(--kagit);
+  border-top:1px solid var(--cizgi);padding:14px 22px calc(14px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 28px rgba(44,35,32,.07);z-index:10;
+}
+.bar-ic{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.ozet{flex:1;min-width:0}
+.ozet-ust{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--kakao)}
+.ozet-alt{
+  font-family:'Cormorant Garamond',serif;font-size:21px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.gonder{
+  flex:none;padding:15px 24px;background:var(--espresso);color:var(--kagit);
+  border:none;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.06em;
+  cursor:pointer;transition:background .22s ease,opacity .22s ease;
+}
+.gonder:hover{background:var(--kakao)}
+.gonder:disabled{opacity:.32;cursor:not-allowed}
+
+.kvkk{
+  font-size:11px;color:var(--kakao);opacity:.7;text-align:center;
+  margin-top:26px;line-height:1.5;
+}
+.uyari{
+  font-size:12px;color:#8B4A3A;margin-top:10px;min-height:16px;
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="sarmal">
+  <header>
+    <div class="eyebrow" id="ustYazi">Randevu Talebi</div>
+    <h1 id="salonAdi">Perla Güzellik Stüdyosu</h1>
+    <p class="alt-baslik" id="altYazi">Hizmetinizi seçin, size uygun zamanı belirtin — en kısa sürede dönüş yapalım.</p>
+  </header>
+
+  <div class="bolum-basi">
+    <span class="bolum-no">01</span>
+    <span class="bolum-ad">Hizmet Seçimi</span>
+  </div>
+  <div class="hizmetler" id="hizmetListesi"></div>
+
+  <div class="bolum-basi">
+    <span class="bolum-no">02</span>
+    <span class="bolum-ad">Ne Zaman Uygun?</span>
+  </div>
+  <div class="alan">
+    <label for="tarih">Tercih ettiğiniz gün</label>
+    <input type="date" id="tarih">
+  </div>
+  <div class="zaman-grid" id="zamanGrid"></div>
+
+  <div class="ayrac"></div>
+
+  <div class="bolum-basi">
+    <span class="bolum-no">03</span>
+    <span class="bolum-ad">İletişim</span>
+  </div>
+  <div class="alan">
+    <label for="isim">Adınız</label>
+    <input type="text" id="isim" placeholder="Ad Soyad" autocomplete="name">
+  </div>
+  <div class="alan">
+    <label for="telefon">Telefon</label>
+    <input type="tel" id="telefon" placeholder="05XX XXX XX XX" autocomplete="tel">
+  </div>
+  <div class="alan">
+    <label for="not">Eklemek istediğiniz bir şey var mı?</label>
+    <textarea id="not" placeholder="İsteğe bağlı"></textarea>
+  </div>
+
+  <div class="uyari" id="uyari"></div>
+
+  <p class="kvkk">
+    Bilgileriniz hiçbir yerde saklanmaz — doğrudan salonun WhatsApp hattına iletilir.
+    Randevunuz, salon onay verdiğinde kesinleşir.
+  </p>
+</div>
+
+<div class="bar">
+  <div class="bar-ic">
+    <div class="ozet">
+      <div class="ozet-ust" id="ozetUst">Seçim yapılmadı</div>
+      <div class="ozet-alt" id="ozetAlt">—</div>
+    </div>
+    <button class="gonder" id="gonderBtn" disabled>Gönder</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   HER SALON İÇİN SADECE BU BÖLÜM DEĞİŞİR
+   ══════════════════════════════════════════════════════════ */
+const AYAR = {
+  salonAdi: "Perla Güzellik Stüdyosu",     // ← salonun adı
+  whatsapp: "905551112233",                // ← salonun numarası (başında 90, boşluksuz)
+  hizmetler: [
+    { ad:"Saç Kesimi",            sure:"45 dk",   fiyat:600  },
+    { ad:"Saç Boyası",            sure:"2 saat",  fiyat:2500 },
+    { ad:"Röfle / Ombre",         sure:"3 saat",  fiyat:3500 },
+    { ad:"Fön & Şekillendirme",   sure:"30 dk",   fiyat:400  },
+    { ad:"Bakım & Keratin",       sure:"1.5 saat",fiyat:1800 },
+    { ad:"Kaş Tasarımı",          sure:"20 dk",   fiyat:300  },
+    { ad:"Manikür & Pedikür",     sure:"1 saat",  fiyat:900  },
+    { ad:"Cilt Bakımı",           sure:"1 saat",  fiyat:1500 }
+  ],
+  zamanlar: [
+    { ad:"Sabah",  aralik:"09:00 – 12:00" },
+    { ad:"Öğlen",  aralik:"12:00 – 16:00" },
+    { ad:"Akşam",  aralik:"16:00 – 20:00" }
+  ]
+};
+/* ══════════════════════════════════════════════════════════ */
+
+const secilenler = new Set();
+let secilenZaman = null;
+
+document.title = AYAR.salonAdi + " — Randevu";
+document.getElementById("salonAdi").textContent = AYAR.salonAdi;
+
+/* hizmetleri bas */
+const liste = document.getElementById("hizmetListesi");
+AYAR.hizmetler.forEach((h, i) => {
+  const d = document.createElement("div");
+  d.className = "hizmet";
+  d.setAttribute("role","button");
+  d.setAttribute("tabindex","0");
+  d.innerHTML = `
+    <div class="kutu"></div>
+    <div class="hizmet-ad">${h.ad}<span class="hizmet-sure">${h.sure}</span></div>
+    <div class="hizmet-fiyat">${h.fiyat.toLocaleString("tr-TR")} ₺</div>`;
+  const cevir = () => {
+    secilenler.has(i) ? secilenler.delete(i) : secilenler.add(i);
+    d.classList.toggle("secili");
+    tazele();
+  };
+  d.addEventListener("click", cevir);
+  d.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cevir(); }
+  });
+  liste.appendChild(d);
+});
+
+/* zaman aralıkları */
+const zGrid = document.getElementById("zamanGrid");
+AYAR.zamanlar.forEach(z => {
+  const b = document.createElement("button");
+  b.className = "zaman";
+  b.innerHTML = `${z.ad}<span>${z.aralik}</span>`;
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".zaman").forEach(x => x.classList.remove("secili"));
+    b.classList.add("secili");
+    secilenZaman = z;
+    tazele();
+  });
+  zGrid.appendChild(b);
+});
+
+/* bugünden öncesi seçilemesin */
+const tarihEl = document.getElementById("tarih");
+tarihEl.min = new Date().toISOString().split("T")[0];
+
+function tazele() {
+  const ust = document.getElementById("ozetUst");
+  const alt = document.getElementById("ozetAlt");
+  const btn = document.getElementById("gonderBtn");
+
+  if (secilenler.size === 0) {
+    ust.textContent = "Seçim yapılmadı";
+    alt.textContent = "—";
+    btn.disabled = true;
+    return;
+  }
+  const toplam = [...secilenler].reduce((t,i) => t + AYAR.hizmetler[i].fiyat, 0);
+  ust.textContent = secilenler.size + " hizmet seçildi";
+  alt.textContent = toplam.toLocaleString("tr-TR") + " ₺";
+  btn.disabled = false;
+}
+
+document.getElementById("gonderBtn").addEventListener("click", () => {
+  const isim = document.getElementById("isim").value.trim();
+  const tel  = document.getElementById("telefon").value.trim();
+  const tar  = tarihEl.value;
+  const nt   = document.getElementById("not").value.trim();
+  const uyari = document.getElementById("uyari");
+
+  if (!isim)  { uyari.textContent = "Adınızı yazın."; return; }
+  if (!tel)   { uyari.textContent = "Telefon numaranızı yazın."; return; }
+  if (!tar)   { uyari.textContent = "Bir gün seçin."; return; }
+  if (!secilenZaman) { uyari.textContent = "Sabah, öğlen veya akşam seçin."; return; }
+  uyari.textContent = "";
+
+  const secim = [...secilenler].map(i => "• " + AYAR.hizmetler[i].ad).join("\n");
+  const toplam = [...secilenler].reduce((t,i) => t + AYAR.hizmetler[i].fiyat, 0);
+  const gun = new Date(tar).toLocaleDateString("tr-TR",
+              { day:"numeric", month:"long", weekday:"long" });
+
+  const mesaj =
+`Merhaba, randevu talebim var.
+
+HİZMETLER
+${secim}
+
+Yaklaşık tutar: ${toplam.toLocaleString("tr-TR")} ₺
+
+TARİH
+${gun} — ${secilenZaman.ad} (${secilenZaman.aralik})
+
+İLETİŞİM
+${isim}
+${tel}` + (nt ? `\n\nNOT\n${nt}` : "");
+
+  window.open(`https://wa.me/${AYAR.whatsapp}?text=${encodeURIComponent(mesaj)}`, "_blank");
+});
+</script>
+</body>
+</html>
